@@ -1,0 +1,2 @@
+[console_scripts]
+doc-extract = doc_extractor.cli:app

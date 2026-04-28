@@ -1,0 +1,31 @@
+[project]
+name = "technical-document-extractor"
+version = "0.1.0"
+description = "RAG pipeline for extracting structured information from technical PDFs like science paper."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf>=1.24.0",
+    "pydantic>=2.0.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "rapidfuzz>=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+doc-extract = "doc_extractor.cli:app"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
